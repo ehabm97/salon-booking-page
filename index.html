@@ -53,7 +53,7 @@
   .top a.cta:hover{background:var(--gold);color:#141210}
 
   /* ---------- hero ---------- */
-  .hero{padding:46px 0 30px;position:relative;overflow:hidden}
+  .hero{padding-block:46px 30px;position:relative;overflow:hidden}
   .hero::before{
     content:"";position:absolute;inset-inline-end:-120px;top:-90px;width:320px;height:320px;border-radius:50%;
     background:radial-gradient(circle,rgba(203,174,122,.16),transparent 62%);
@@ -168,13 +168,13 @@
     border-radius:10px;padding:11px;font-size:13.5px;
   }
 
-  .foot{border-top:1px solid var(--line);margin-top:26px;padding:26px 0 60px;color:var(--ink-3);font-size:12px;line-height:1.9;text-align:center}
+  .foot{border-top:1px solid var(--line);margin-top:26px;padding-block:26px 60px;color:var(--ink-3);font-size:12px;line-height:1.9;text-align:center}
   .foot b{color:var(--ink-2)}
 
   @media (min-width:640px){
     .svc-grid{grid-template-columns:1fr 1fr}
     .slots{grid-template-columns:repeat(4,1fr)}
-    .hero{padding:64px 0 40px}
+    .hero{padding-block:64px 40px}
   }
   @media (min-width:900px){
     :root{--pad:24px}
