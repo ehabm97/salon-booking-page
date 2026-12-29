@@ -1,0 +1,599 @@
+<!DOCTYPE html>
+<html lang="ar" dir="rtl">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover">
+<meta name="theme-color" content="#12100E">
+<title>صالون لَمّة — احجز ميعادك في ٣٠ ثانية</title>
+<meta name="description" content="صفحة حجز مواعيد لصالون: اختار الخدمة واليوم والساعة المتاحة، والحجز بيوتبعت على واتساب. المواعيد المحجوزة مقفولة تلقائيًا.">
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+<link href="https://fonts.googleapis.com/css2?family=Amiri:wght@400;700&family=IBM+Plex+Sans+Arabic:wght@300;400;500;600;700&display=swap" rel="stylesheet">
+<style>
+  :root{
+    --bg:#12100E;
+    --surface:#1B1815;
+    --surface-2:#221E1A;
+    --ink:#F3EDE3;
+    --ink-2:#B3A695;
+    --ink-3:#7E7364;
+    --line:#2F2924;
+    --gold:#CBAE7A;
+    --gold-2:#E4CD9F;
+    --green:#7FA88C;
+    --r:14px;
+    --max:960px;
+    --pad:18px;
+  }
+  *{box-sizing:border-box}
+  html{-webkit-text-size-adjust:100%;scroll-behavior:smooth}
+  body{
+    margin:0;background:var(--bg);color:var(--ink);
+    font-family:"IBM Plex Sans Arabic","Segoe UI",Tahoma,system-ui,sans-serif;
+    font-size:16px;line-height:1.6;-webkit-font-smoothing:antialiased;
+  }
+  h1,h2,h3,.serif{font-family:"Amiri","IBM Plex Sans Arabic",Georgia,serif;font-weight:700}
+  button{font:inherit;color:inherit;cursor:pointer}
+  input,textarea{font:inherit;color:inherit}
+  svg{display:block}
+  :focus-visible{outline:2px solid var(--gold);outline-offset:3px}
+  .wrap{width:100%;max-width:var(--max);margin:0 auto;padding:0 var(--pad)}
+  .sr{position:absolute;width:1px;height:1px;padding:0;margin:-1px;overflow:hidden;clip:rect(0 0 0 0);white-space:nowrap;border:0}
+
+  /* ---------- top ---------- */
+  .top{position:sticky;top:0;z-index:30;background:rgba(18,16,14,.86);backdrop-filter:blur(14px);border-bottom:1px solid var(--line)}
+  .top__in{display:flex;align-items:center;justify-content:space-between;gap:14px;height:64px}
+  .brand{display:flex;align-items:baseline;gap:9px;text-decoration:none;color:var(--ink)}
+  .brand b{font-family:"Amiri",serif;font-size:25px;line-height:1}
+  .brand span{font-size:10px;letter-spacing:.22em;color:var(--ink-3)}
+  .top a.cta{
+    text-decoration:none;font-size:12.5px;border:1px solid var(--gold);color:var(--gold);
+    padding:7px 14px;border-radius:999px;transition:background .16s ease,color .16s ease;
+  }
+  .top a.cta:hover{background:var(--gold);color:#141210}
+
+  /* ---------- hero ---------- */
+  .hero{padding:46px 0 30px;position:relative;overflow:hidden}
+  .hero::before{
+    content:"";position:absolute;inset-inline-end:-120px;top:-90px;width:320px;height:320px;border-radius:50%;
+    background:radial-gradient(circle,rgba(203,174,122,.16),transparent 62%);
+    pointer-events:none;
+  }
+  .kicker{font-size:11px;letter-spacing:.24em;color:var(--gold);text-transform:uppercase}
+  .hero h1{font-size:clamp(2.1rem,8.6vw,3.6rem);line-height:1.08;margin:14px 0 0;max-width:18ch}
+  .hero p{color:var(--ink-2);max-width:46ch;margin:14px 0 0;font-size:15px}
+  .stats{display:flex;gap:22px;margin-top:26px;padding-top:20px;border-top:1px solid var(--line)}
+  .stat b{display:block;font-size:19px;font-variant-numeric:tabular-nums}
+  .stat span{font-size:11.5px;color:var(--ink-3)}
+
+  /* ---------- steps ---------- */
+  .step{padding:24px 0;border-top:1px solid var(--line)}
+  .step__head{display:flex;align-items:center;gap:12px;margin-bottom:14px}
+  .num{
+    width:26px;height:26px;border-radius:50%;border:1px solid var(--gold);color:var(--gold);
+    display:grid;place-items:center;font-size:12px;flex:0 0 auto;font-variant-numeric:tabular-nums;
+  }
+  .step__head h2{margin:0;font-size:19px;line-height:1.2}
+  .step__head p{margin:2px 0 0;font-size:12px;color:var(--ink-3)}
+  .step.is-locked{opacity:.45;pointer-events:none}
+
+  /* services */
+  .svc-grid{display:grid;gap:8px}
+  .svc{
+    display:grid;grid-template-columns:1fr auto;gap:4px 10px;
+    text-align:start;background:var(--surface);border:1px solid var(--line);
+    border-radius:var(--r);padding:13px 14px;transition:border-color .16s ease,background .16s ease;
+  }
+  .svc:hover{border-color:#453B31}
+  .svc[aria-pressed="true"]{border-color:var(--gold);background:linear-gradient(180deg,rgba(203,174,122,.10),rgba(203,174,122,.03))}
+  .svc__n{font-size:14.5px;font-weight:500;display:flex;align-items:center;gap:8px}
+  .svc__n svg{width:16px;height:16px;stroke:var(--gold);fill:none;stroke-width:1.4;stroke-linecap:round;stroke-linejoin:round;flex:0 0 auto}
+  .svc__d{font-size:11.5px;color:var(--ink-3);grid-column:1}
+  .svc__p{font-size:14px;color:var(--gold-2);font-variant-numeric:tabular-nums;grid-row:1/3;align-self:center}
+  .svc__p small{display:block;font-size:10.5px;color:var(--ink-3);text-align:end}
+
+  /* days */
+  .days{display:flex;gap:8px;overflow-x:auto;padding-bottom:4px;scrollbar-width:none;scroll-snap-type:x mandatory}
+  .days::-webkit-scrollbar{display:none}
+  .day{
+    flex:0 0 auto;min-width:66px;background:var(--surface);border:1px solid var(--line);border-radius:12px;
+    padding:10px 8px;text-align:center;scroll-snap-align:start;transition:all .16s ease;
+  }
+  .day[aria-pressed="true"]{border-color:var(--gold);background:rgba(203,174,122,.12)}
+  .day[disabled]{opacity:.35;cursor:not-allowed;text-decoration:none}
+  .day__w{display:block;font-size:10.5px;color:var(--ink-3);letter-spacing:.02em}
+  .day__n{display:block;font-size:18px;font-weight:600;margin-top:2px;font-variant-numeric:tabular-nums}
+  .day__m{display:block;font-size:10px;color:var(--ink-3)}
+  .day[aria-pressed="true"] .day__w,.day[aria-pressed="true"] .day__m{color:var(--gold)}
+
+  /* slots */
+  .slots{display:grid;grid-template-columns:repeat(3,1fr);gap:8px}
+  .slot{
+    background:var(--surface);border:1px solid var(--line);border-radius:10px;
+    padding:11px 4px;font-size:13.5px;font-variant-numeric:tabular-nums;transition:all .14s ease;
+  }
+  .slot:hover:not([disabled]){border-color:#453B31}
+  .slot[aria-pressed="true"]{background:var(--gold);border-color:var(--gold);color:#17140F;font-weight:600}
+  .slot[disabled]{color:var(--ink-3);background:repeating-linear-gradient(135deg,transparent 0 6px,rgba(255,255,255,.03) 6px 12px);cursor:not-allowed;text-decoration:line-through}
+  .slots__note{font-size:11.5px;color:var(--ink-3);margin:10px 0 0;display:flex;align-items:center;gap:6px}
+  .legend{display:inline-flex;align-items:center;gap:5px}
+  .legend i{width:10px;height:10px;border-radius:3px;display:inline-block;background:repeating-linear-gradient(135deg,transparent 0 2px,rgba(255,255,255,.18) 2px 4px);border:1px solid var(--line)}
+
+  /* form */
+  .field{margin-top:12px}
+  .field label{display:block;font-size:11.5px;letter-spacing:.06em;color:var(--ink-3);margin-bottom:5px}
+  .field input,.field textarea{
+    width:100%;background:var(--surface);border:1px solid var(--line);border-radius:10px;
+    padding:12px 13px;font-size:15px;
+  }
+  .field input:focus,.field textarea:focus{border-color:var(--gold);outline:none}
+  .field textarea{min-height:58px;resize:vertical}
+  .err{display:none;font-size:11.5px;color:#E0998A;margin-top:4px}
+  .field.is-bad input,.field.is-bad textarea{border-color:#A85B4A;background:#231816}
+  .field.is-bad .err{display:block}
+
+  /* summary + confirm */
+  .summary{
+    margin-top:18px;border:1px solid var(--line);border-radius:var(--r);
+    background:linear-gradient(180deg,var(--surface-2),var(--surface));padding:14px 16px;
+  }
+  .row{display:flex;justify-content:space-between;gap:10px;font-size:13px;color:var(--ink-2);padding:5px 0}
+  .row b{color:var(--ink);font-weight:500}
+  .row--total{border-top:1px solid var(--line);margin-top:8px;padding-top:10px;font-size:15px;color:var(--ink)}
+  .row--total b{font-size:17px;color:var(--gold-2)}
+  .confirm{
+    width:100%;margin-top:14px;border:1px solid var(--gold);background:var(--gold);color:#17140F;
+    border-radius:12px;padding:15px;font-size:15px;font-weight:600;
+    display:flex;align-items:center;justify-content:center;gap:9px;
+    transition:transform .15s ease,filter .15s ease;
+  }
+  .confirm:hover{filter:brightness(1.06)}
+  .confirm:active{transform:scale(.995)}
+  .confirm[disabled]{opacity:.4;cursor:not-allowed;filter:none}
+  .confirm svg{width:18px;height:18px;fill:currentColor}
+  .fine{font-size:11px;color:var(--ink-3);text-align:center;margin:9px 0 0;line-height:1.6}
+
+  /* done card */
+  .done{
+    margin-top:16px;border:1px solid rgba(127,168,140,.45);border-radius:var(--r);
+    background:linear-gradient(180deg,rgba(127,168,140,.12),rgba(127,168,140,.03));padding:16px;
+  }
+  .done h3{margin:0;font-size:18px;color:#CFE3D6}
+  .done p{margin:6px 0 0;font-size:13px;color:var(--ink-2)}
+  .done dl{display:grid;grid-template-columns:auto 1fr;gap:4px 12px;margin:12px 0 0;font-size:13px}
+  .done dt{color:var(--ink-3)}
+  .done dd{margin:0;color:var(--ink)}
+  .again{
+    margin-top:14px;width:100%;border:1px solid var(--line);background:transparent;color:var(--ink);
+    border-radius:10px;padding:11px;font-size:13.5px;
+  }
+
+  .foot{border-top:1px solid var(--line);margin-top:26px;padding:26px 0 60px;color:var(--ink-3);font-size:12px;line-height:1.9;text-align:center}
+  .foot b{color:var(--ink-2)}
+
+  @media (min-width:640px){
+    .svc-grid{grid-template-columns:1fr 1fr}
+    .slots{grid-template-columns:repeat(4,1fr)}
+    .hero{padding:64px 0 40px}
+  }
+  @media (min-width:900px){
+    :root{--pad:24px}
+    .slots{grid-template-columns:repeat(6,1fr)}
+    .form-grid{display:grid;grid-template-columns:1fr 1fr;gap:0 14px}
+  }
+  @media (prefers-reduced-motion:reduce){*{transition:none!important;animation:none!important}}
+</style>
+</head>
+<body>
+
+<header class="top">
+  <div class="wrap top__in">
+    <a class="brand" href="#book"><b>لَمّة</b><span>SALON</span></a>
+    <a class="cta" href="#book">احجز ميعاد</a>
+  </div>
+</header>
+
+<main id="book">
+  <section class="hero wrap">
+    <div class="kicker">القاهرة · شارع ٩</div>
+    <h1>احجز ميعادك في ٣٠ ثانية، من غير مكالمة واحدة.</h1>
+    <p>اختار الخدمة، شوف الأوقات الفاضية الحقيقية، وابعت الحجز على واتساب. المواعيد المحجوزة بتتقفل لوحدها، فمش هتتبهدل في انتظار على الكرسي.</p>
+    <div class="stats">
+      <div class="stat"><b>١١ص — ٩م</b><span>مواعيد العمل</span></div>
+      <div class="stat"><b>٦ أيام</b><span>الاتنين مقفول</span></div>
+      <div class="stat"><b>٣٠ دقيقة</b><span>مدة الفترة</span></div>
+    </div>
+  </section>
+
+  <div class="wrap" id="app">
+
+    <!-- 1. الخدمة -->
+    <section class="step" id="s1">
+      <div class="step__head">
+        <span class="num">١</span>
+        <div><h2>اختار الخدمة</h2><p>السعر والمدة ظاهرين قبل الحجز</p></div>
+      </div>
+      <div class="svc-grid" id="svcGrid"></div>
+    </section>
+
+    <!-- 2. اليوم -->
+    <section class="step is-locked" id="s2">
+      <div class="step__head">
+        <span class="num">٢</span>
+        <div><h2>اختار اليوم</h2><p>الأيام المقفولة باهتة ومش قابلة للاختيار</p></div>
+      </div>
+      <div class="days" id="dayStrip" role="group" aria-label="أيام الحجز"></div>
+    </section>
+
+    <!-- 3. الوقت -->
+    <section class="step is-locked" id="s3">
+      <div class="step__head">
+        <span class="num">٣</span>
+        <div><h2>اختار الميعاد</h2><p id="slotHint">الفترات المتاحة على حسب مدة الخدمة</p></div>
+      </div>
+      <div class="slots" id="slotGrid" role="group" aria-label="المواعيد المتاحة"></div>
+      <p class="slots__note"><span class="legend"><i></i> المشطوب = محجوز أو عدّى وقته</span></p>
+    </section>
+
+    <!-- 4. البيانات -->
+    <section class="step is-locked" id="s4">
+      <div class="step__head">
+        <span class="num">٤</span>
+        <div><h2>بياناتك وتأكيد الحجز</h2><p>الحجز بيتبعت للصالون على واتساب</p></div>
+      </div>
+      <div class="form-grid">
+        <div class="field" id="fName">
+          <label for="name">الاسم</label>
+          <input id="name" autocomplete="name" placeholder="اسمك إيه؟">
+          <span class="err">اكتب الاسم (حرفين على الأقل).</span>
+        </div>
+        <div class="field" id="fPhone">
+          <label for="phone">الموبايل</label>
+          <input id="phone" type="tel" inputmode="numeric" autocomplete="tel" placeholder="01xxxxxxxxx">
+          <span class="err">رقم مصري ١١ رقم يبدأ بـ 010 أو 011 أو 012 أو 015.</span>
+        </div>
+      </div>
+      <div class="field" id="fNote">
+        <label for="note">ملاحظات (اختياري)</label>
+        <textarea id="note" placeholder="مثال: عايزة ألوان فاتحة، أو هتأخر ١٠ دقايق"></textarea>
+      </div>
+
+      <div class="summary" id="summary"></div>
+      <button class="confirm" type="button" id="confirmBtn" disabled>
+        <svg viewBox="0 0 24 24" aria-hidden="true"><path d="M12 2a10 10 0 0 0-8.6 15.1L2 22l4.9-1.3A10 10 0 1 0 12 2Zm5.3 14.1c-.2.6-1.2 1.2-1.7 1.2-.5.1-1 .1-1.6-.1a11 11 0 0 1-5.9-5.2c-.4-.7-.7-1.6-.4-2.4.2-.5.8-1.2 1.2-1.2h.6c.2 0 .4 0 .6.5l.8 1.9c.1.2 0 .4-.1.6l-.5.6c-.1.1-.2.3-.1.5.5.9 1.4 1.8 2.4 2.3.2.1.4 0 .5-.1l.6-.7c.1-.2.3-.2.5-.1l1.8.9c.2.1.4.2.4.4.1.2.1.7 0 .9Z"/></svg>
+        <span>أكد الحجز على واتساب</span>
+      </button>
+      <p class="fine">هيفتح واتساب برسالة الحجز جاهزة — تراجعها وتضغط إرسال.</p>
+      <div id="doneBox"></div>
+    </section>
+  </div>
+
+  <footer class="foot wrap">
+    <p><b>صالون لَمّة</b> — ٩ شارع ٩، المعادي، القاهرة · ١١ص–٩م · الاتنين مقفول</p>
+    <p>صفحة نموذجية للعرض: الاسم والأسعار ورقم الواتساب تجريبية، والمواعيد المحجوزة بيانات وهمية للتوضيح.</p>
+  </footer>
+</main>
+
+<script>
+(function () {
+  "use strict";
+
+  /* ================= إعدادات الصالون ================= */
+  var SHOP = {
+    name: "صالون لَمّة",
+    wa: "201234567890",       // رقم تجريبي — يتغيّر لرقم الصالون
+    openMin: 11 * 60,         // ١١:٠٠ صباحًا
+    closeMin: 21 * 60,        // ٩:٠٠ مساءً
+    step: 30,                 // كل فترة ٣٠ دقيقة
+    leadMin: 60,              // أقل مدة قبل الميعاد النهاردة
+    closedWeekday: 1,         // ١ = الاتنين
+    currency: "ج.م"
+  };
+
+  var WEEK = ["الأحد", "الاتنين", "التلات", "الأربع", "الخميس", "الجمعة", "السبت"];
+  var MONTHS = ["يناير", "فبراير", "مارس", "أبريل", "مايو", "يونيو", "يوليو", "أغسطس", "سبتمبر", "أكتوبر", "نوفمبر", "ديسمبر"];
+
+  var SERVICES = [
+    { id: "cut",   name: "قص وتصفيف",          dur: 45, price: 250, icon: "scissors" },
+    { id: "beard", name: "حلاقة دقن",           dur: 30, price: 120, icon: "razor" },
+    { id: "blow",  name: "سيشوار وتصفيف",       dur: 45, price: 200, icon: "dryer" },
+    { id: "color", name: "صبغة كاملة",          dur: 90, price: 750, icon: "brush" },
+    { id: "kerat", name: "كيراتين",             dur: 120, price: 1400, icon: "drop" },
+    { id: "facial",name: "تنظيف بشرة",          dur: 60, price: 400, icon: "face" },
+    { id: "nails", name: "مانيكير وباديكير",    dur: 60, price: 300, icon: "hand" },
+    { id: "bridal",name: "مكياج وتسريحة عروسة", dur: 120, price: 2500, icon: "star" }
+  ];
+
+  var ICONS = {
+    scissors: '<svg viewBox="0 0 24 24" aria-hidden="true"><circle cx="6" cy="6" r="2.6"/><circle cx="6" cy="18" r="2.6"/><path d="M20 4L8.6 15.4M20 20L8.6 8.6"/></svg>',
+    razor: '<svg viewBox="0 0 24 24" aria-hidden="true"><path d="M4 20l6-6"/><path d="M9 6l9 9"/><path d="M14 3l7 7-3 3-7-7 3-3Z"/></svg>',
+    dryer: '<svg viewBox="0 0 24 24" aria-hidden="true"><path d="M3 8h10a5 5 0 0 1 0 10H3V8Z"/><path d="M6 18v3M10 18v3M17 9l4-2M17 13l4 2"/></svg>',
+    brush: '<svg viewBox="0 0 24 24" aria-hidden="true"><path d="M14 4l6 6-8 8-6-6 8-8Z"/><path d="M6 12l-2 8 8-2"/></svg>',
+    drop: '<svg viewBox="0 0 24 24" aria-hidden="true"><path d="M12 3s6 6.4 6 10a6 6 0 0 1-12 0c0-3.6 6-10 6-10Z"/></svg>',
+    face: '<svg viewBox="0 0 24 24" aria-hidden="true"><circle cx="12" cy="12" r="9"/><path d="M9 10h.01M15 10h.01M9 15c1.8 1.4 4.2 1.4 6 0"/></svg>',
+    hand: '<svg viewBox="0 0 24 24" aria-hidden="true"><path d="M8 12V5.5a1.5 1.5 0 0 1 3 0V11"/><path d="M11 11V4.5a1.5 1.5 0 0 1 3 0V11"/><path d="M14 11V6.5a1.5 1.5 0 0 1 3 0V14a7 7 0 0 1-7 7h-.5A6.5 6.5 0 0 1 3 14.5V12a1.5 1.5 0 0 1 3 0"/></svg>',
+    star: '<svg viewBox="0 0 24 24" aria-hidden="true"><path d="M12 3l2.6 5.6 6.1.8-4.5 4.2 1.2 6-5.4-3-5.4 3 1.2-6L3.3 9.4l6.1-.8L12 3Z"/></svg>'
+  };
+
+  /* ================= حالة ================= */
+  var state = { service: null, date: null, time: null };
+  var form = { name: "", phone: "", note: "" };
+  var errors = {};
+
+  var $ = function (s, r) { return (r || document).querySelector(s); };
+  var money = function (n) { return n + " " + SHOP.currency; };
+  var esc = function (s) {
+    return String(s).replace(/[&<>"']/g, function (c) {
+      return { "&": "&amp;", "<": "&lt;", ">": "&gt;", '"': "&quot;", "'": "&#39;" }[c];
+    });
+  };
+  var pad = function (n) { return (n < 10 ? "0" : "") + n; };
+  var iso = function (d) { return d.getFullYear() + "-" + pad(d.getMonth() + 1) + "-" + pad(d.getDate()); };
+  var hhmm = function (m) { return pad(Math.floor(m / 60)) + ":" + pad(m % 60); };
+  var pretty = function (m) {
+    var h = Math.floor(m / 60), mi = m % 60;
+    var suffix = h < 12 ? "ص" : "م";
+    var h12 = h % 12; if (h12 === 0) h12 = 12;
+    return h12 + ":" + pad(mi) + " " + suffix;
+  };
+
+  /* ================= الحجوزات (وهمية + حجوزات المستخدم) ================= */
+  var LS = "lamma-bookings-v1";
+
+  function saved() {
+    try { return JSON.parse(localStorage.getItem(LS) || "[]"); } catch (e) { return []; }
+  }
+  function save(list) {
+    try { localStorage.setItem(LS, JSON.stringify(list)); } catch (e) {}
+  }
+
+  // حجوزات ثابتة لكل يوم (بتتغير مع تغيّر اليوم، لكن ثابتة أثناء اليوم الواحد)
+  function mockBookings(dateStr) {
+    var seed = 0, i;
+    for (i = 0; i < dateStr.length; i++) seed = (seed * 31 + dateStr.charCodeAt(i)) % 100000;
+    var out = [];
+    for (i = 0; i < 7; i++) {
+      seed = (seed * 1103515245 + 12345) % 2147483648;
+      var slot = SHOP.openMin + ((Math.floor(seed / 65536) % 18) * 30);
+      out.push({ time: slot, dur: [30, 45, 60, 90][Math.floor(seed / 1024) % 4] });
+    }
+    return out;
+  }
+
+  function bookingsFor(dateStr) {
+    var mine = saved().filter(function (b) { return b.date === dateStr; })
+      .map(function (b) { return { time: b.time, dur: b.dur }; });
+    return mockBookings(dateStr).concat(mine);
+  }
+
+  function isFree(dateStr, start, dur) {
+    var list = bookingsFor(dateStr);
+    for (var i = 0; i < list.length; i++) {
+      var s = list[i].time, e = s + list[i].dur;
+      if (start < e && start + dur > s) return false;
+    }
+    return true;
+  }
+
+  function slotsFor(dateStr, dur) {
+    var out = [], d = new Date(dateStr + "T00:00:00");
+    var now = new Date();
+    var isToday = iso(now) === dateStr;
+    var cutoff = now.getHours() * 60 + now.getMinutes() + SHOP.leadMin;
+    for (var t = SHOP.openMin; t + dur <= SHOP.closeMin; t += SHOP.step) {
+      var past = isToday && t < cutoff;
+      out.push({ time: t, free: !past && isFree(dateStr, t, dur) });
+    }
+    return out;
+  }
+
+  /* ================= الرسم ================= */
+  function renderServices() {
+    $("#svcGrid").innerHTML = SERVICES.map(function (s) {
+      return '<button class="svc" type="button" data-svc="' + s.id + '" aria-pressed="' + (state.service === s.id) + '">' +
+        '<span class="svc__n">' + (ICONS[s.icon] || "") + esc(s.name) + "</span>" +
+        '<span class="svc__p">' + money(s.price) + "<small>" + s.dur + " دقيقة</small></span>" +
+        '<span class="svc__d">' + (s.dur >= 90 ? "بيحتاج ميعاد مسبق" : "متاح كل يوم") + "</span>" +
+      "</button>";
+    }).join("");
+  }
+
+  function dayList() {
+    var out = [], d = new Date();
+    d.setHours(0, 0, 0, 0);
+    for (var i = 0; i < 14; i++) {
+      var cur = new Date(d.getTime() + i * 86400000);
+      out.push({
+        iso: iso(cur),
+        weekday: WEEK[cur.getDay()],
+        dayNum: cur.getDate(),
+        month: MONTHS[cur.getMonth()],
+        closed: cur.getDay() === SHOP.closedWeekday,
+        isToday: i === 0
+      });
+    }
+    return out;
+  }
+
+  function renderDays() {
+    var list = dayList();
+    if (!state.date) {
+      var first = list.filter(function (d) { return !d.closed; })[0];
+      if (first) state.date = first.iso;
+    }
+    $("#dayStrip").innerHTML = list.map(function (d) {
+      return '<button class="day" type="button" data-day="' + d.iso + '" aria-pressed="' + (state.date === d.iso) + '"' +
+        (d.closed ? " disabled" : "") + ' title="' + (d.closed ? "مقفول" : d.weekday + " " + d.dayNum + " " + d.month) + '">' +
+        '<span class="day__w">' + (d.isToday ? "النهاردة" : d.weekday) + "</span>" +
+        '<span class="day__n">' + d.dayNum + "</span>" +
+        '<span class="day__m">' + (d.closed ? "مقفول" : d.month) + "</span>" +
+      "</button>";
+    }).join("");
+  }
+
+  function renderSlots() {
+    if (!state.service || !state.date) { $("#slotGrid").innerHTML = ""; return; }
+    var svc = SERVICES.filter(function (s) { return s.id === state.service; })[0];
+    var slots = slotsFor(state.date, svc.dur);
+    var freeCount = slots.filter(function (s) { return s.free; }).length;
+
+    $("#slotHint").textContent = svc.name + " · " + svc.dur + " دقيقة · " + freeCount + " ميعاد متاح";
+
+    if (!slots.length) {
+      $("#slotGrid").innerHTML = '<p class="fine" style="grid-column:1/-1;text-align:start;margin:0">مفيش مواعيد كفاية للخدمة دي في اليوم ده. جرّب يوم تاني.</p>';
+      return;
+    }
+    $("#slotGrid").innerHTML = slots.map(function (s) {
+      return '<button class="slot" type="button" data-slot="' + s.time + '" aria-pressed="' + (state.time === s.time) + '"' +
+        (s.free ? "" : " disabled") + ">" + pretty(s.time) + "</button>";
+    }).join("");
+  }
+
+  function renderSummary() {
+    var svc = SERVICES.filter(function (s) { return s.id === state.service; })[0];
+    var d = state.date ? new Date(state.date + "T00:00:00") : null;
+    var rows = [];
+    rows.push('<div class="row"><span>الخدمة</span><b>' + (svc ? esc(svc.name) : "—") + "</b></div>");
+    rows.push('<div class="row"><span>المدة</span><b>' + (svc ? svc.dur + " دقيقة" : "—") + "</b></div>");
+    rows.push('<div class="row"><span>اليوم</span><b>' +
+      (d ? WEEK[d.getDay()] + " " + d.getDate() + " " + MONTHS[d.getMonth()] : "—") + "</b></div>");
+    rows.push('<div class="row"><span>الساعة</span><b>' + (state.time !== null ? pretty(state.time) : "—") + "</b></div>");
+    rows.push('<div class="row row--total"><span>الإجمالي</span><b>' + (svc ? money(svc.price) : "—") + "</b></div>");
+    $("#summary").innerHTML = rows.join("");
+
+    $("#confirmBtn").disabled = !(state.service && state.date && state.time !== null);
+  }
+
+  function unlock() {
+    $("#s2").classList.toggle("is-locked", !state.service);
+    $("#s3").classList.toggle("is-locked", !(state.service && state.date));
+    $("#s4").classList.toggle("is-locked", !(state.service && state.date && state.time !== null));
+  }
+
+  function paint() {
+    renderServices();
+    renderDays();
+    renderSlots();
+    renderSummary();
+    unlock();
+  }
+
+  /* ================= الإرسال ================= */
+  function validate() {
+    errors = {};
+    if (form.name.trim().length < 2) errors.name = true;
+    if (!/^01[0125][0-9]{8}$/.test(form.phone.replace(/[\s-]/g, ""))) errors.phone = true;
+    $("#fName").classList.toggle("is-bad", !!errors.name);
+    $("#fPhone").classList.toggle("is-bad", !!errors.phone);
+    return !Object.keys(errors).length;
+  }
+
+  function prettyDate(dateStr) {
+    var d = new Date(dateStr + "T00:00:00");
+    return WEEK[d.getDay()] + " " + d.getDate() + " " + MONTHS[d.getMonth()];
+  }
+
+  function messageText() {
+    var svc = SERVICES.filter(function (s) { return s.id === state.service; })[0];
+    var lines = [];
+    lines.push("حجز جديد — " + SHOP.name);
+    lines.push("");
+    lines.push("الخدمة: " + svc.name + " (" + svc.dur + " دقيقة) — " + money(svc.price));
+    lines.push("اليوم: " + prettyDate(state.date));
+    lines.push("الساعة: " + pretty(state.time));
+    lines.push("");
+    lines.push("الاسم: " + form.name.trim());
+    lines.push("الموبايل: " + form.phone.trim());
+    if (form.note.trim()) lines.push("ملاحظات: " + form.note.trim());
+    lines.push("");
+    lines.push("(الحجز من صفحة الويب)");
+    return lines.join("\n");
+  }
+
+  function confirmBooking() {
+    if (!validate()) {
+      var bad = $(".field.is-bad input");
+      if (bad) bad.focus();
+      return;
+    }
+    var svc = SERVICES.filter(function (s) { return s.id === state.service; })[0];
+    var url = "https://wa.me/" + SHOP.wa + "?text=" + encodeURIComponent(messageText());
+
+    // نقفل الميعاد عند المستخدم فورًا، عشان ميتكررش بالغلط
+    var list = saved();
+    list.push({ date: state.date, time: state.time, dur: svc.dur, service: svc.id });
+    save(list);
+
+    window.open(url, "_blank", "noopener");
+
+    $("#doneBox").innerHTML =
+      '<div class="done">' +
+        "<h3>حجزك اتجهّز على واتساب</h3>" +
+        "<p>راجع الرسالة واضغط إرسال. الميعاد اتقفل عندك خلاص، والصالون بيأكده على نفس الرقم.</p>" +
+        "<dl>" +
+          "<dt>الخدمة</dt><dd>" + esc(svc.name) + "</dd>" +
+          "<dt>اليوم</dt><dd>" + esc(prettyDate(state.date)) + "</dd>" +
+          "<dt>الساعة</dt><dd>" + esc(pretty(state.time)) + " · " + svc.dur + " دقيقة</dd>" +
+          "<dt>الإجمالي</dt><dd>" + money(svc.price) + "</dd>" +
+        "</dl>" +
+        '<a class="again" style="display:block;text-align:center;text-decoration:none;line-height:2.6" href="' + url + '" target="_blank" rel="noopener">افتح واتساب تاني</a>' +
+        '<button class="again" type="button" data-again>احجز ميعاد تاني</button>' +
+      "</div>";
+
+    renderSlots();
+    $("#confirmBtn").disabled = true;
+  }
+
+  /* ================= أحداث (مرة واحدة) ================= */
+  paint();
+
+  $("#app").addEventListener("click", function (ev) {
+    var t = ev.target;
+
+    var svc = t.closest("[data-svc]");
+    if (svc) {
+      state.service = svc.dataset.svc;
+      state.time = null;
+      $("#doneBox").innerHTML = "";
+      paint();
+      $("#s2").scrollIntoView({ behavior: "smooth", block: "start" });
+      return;
+    }
+
+    var day = t.closest("[data-day]");
+    if (day && !day.disabled) {
+      state.date = day.dataset.day;
+      state.time = null;
+      $("#doneBox").innerHTML = "";
+      paint();
+      return;
+    }
+
+    var slot = t.closest("[data-slot]");
+    if (slot && !slot.disabled) {
+      state.time = Number(slot.dataset.slot);
+      $("#doneBox").innerHTML = "";
+      paint();
+      $("#s4").scrollIntoView({ behavior: "smooth", block: "start" });
+      return;
+    }
+
+    if (t.closest("[data-again]")) {
+      state = { service: null, date: null, time: null };
+      form = { name: "", phone: "", note: "" };
+      $("#name").value = ""; $("#phone").value = ""; $("#note").value = "";
+      $("#doneBox").innerHTML = "";
+      paint();
+      $("#s1").scrollIntoView({ behavior: "smooth", block: "start" });
+      return;
+    }
+  });
+
+  $("#name").addEventListener("input", function (e) { form.name = e.target.value; });
+  $("#phone").addEventListener("input", function (e) { form.phone = e.target.value; });
+  $("#note").addEventListener("input", function (e) { form.note = e.target.value; });
+  $("#confirmBtn").addEventListener("click", confirmBooking);
+})();
+</script>
+</body>
+</html>
